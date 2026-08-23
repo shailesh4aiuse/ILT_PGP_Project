@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: genai-rag
+  namespace: genai-rag
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: genai-rag
+  template:
+    metadata:
+      labels:
+        app: genai-rag
+    spec:
+      containers:
+        - name: genai-rag
+          image: genai-rag:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: genai-rag-config
+            - secretRef:
+                name: genai-rag-secret
+          volumeMounts:
+            - name: data
+              mountPath: /app/chroma_data
+              subPath: chroma_data
+            - name: data
+              mountPath: /app/data/uploads
+              subPath: uploads
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: genai-rag-data

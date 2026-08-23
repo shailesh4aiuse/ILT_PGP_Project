@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+api_key.json
+chroma_data/*
+!chroma_data/.gitkeep
+data/uploads/*
+!data/uploads/.gitkeep
+.pytest_cache/
+k8s/secret.yaml
+*.egg-info/
+.vscode/
+.idea/

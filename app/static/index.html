@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Enterprise Knowledge Agent</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <h1>Enterprise Knowledge Agent</h1>
+
+    <section id="upload-section">
+      <h2>1. Upload a document</h2>
+      <input type="file" id="file-input" accept=".pdf,.txt,.csv,.xlsx,.xls" />
+      <button id="upload-btn">Upload</button>
+      <p id="upload-status"></p>
+      <ul id="doc-list"></ul>
+    </section>
+
+    <section id="chat-section">
+      <h2>2. Ask a question</h2>
+      <label><input type="checkbox" id="use-agent" /> Use agent (tool-based reasoning)</label>
+      <div id="chat-log"></div>
+      <div class="chat-input-row">
+        <input type="text" id="question-input" placeholder="Ask something about your documents..." />
+        <button id="ask-btn">Ask</button>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
